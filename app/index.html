@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Hartono — Anggaran Keluarga</title>
+<meta name="description" content="Dompet Hartono: anggaran rumah tangga Keluarga Hartono di Bandung. Ringkasan bulan, transaksi, anggaran per kategori, tagihan rutin, dan tujuan tabungan — semua bekerja offline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <h1>💰 Dompet <span>Hartono</span></h1>
+    <p>Anggaran rumah tangga Keluarga Hartono — Budi, Sari, Dimas &amp; Kirana, Bandung. Semua data tersimpan di perambanmu sendiri.</p>
+    <div class="bulan-bar">
+      <div class="bulan-nav">
+        <button class="btn btn-gelap" id="bulan-mundur" type="button" aria-label="Bulan sebelumnya">← Sebelumnya</button>
+        <strong id="label-bulan">November 2026</strong>
+        <button class="btn btn-gelap" id="bulan-maju" type="button" aria-label="Bulan berikutnya">Berikutnya →</button>
+      </div>
+      <span>Pemasukan tetap Rp 8.500.000 / bulan</span>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="Navigasi utama">
+  <div class="wrap">
+    <a href="#dashboard" class="aktif">📊 Dashboard</a>
+    <a href="#transaksi">🧾 Transaksi</a>
+    <a href="#anggaran">🎯 Anggaran</a>
+    <a href="#tagihan">📅 Tagihan</a>
+    <a href="#tujuan">🏖️ Tujuan Tabungan</a>
+  </div>
+</nav>
+<main class="wrap">
+  <h2 id="judul-halaman">Ringkasan bulan ini</h2>
+  <p class="sub" id="sub-halaman">Uang masuk, uang keluar, dan sisa untuk ditabung keluarga Hartono.</p>
+  <div id="isi-halaman"></div>
+</main>
+<footer>
+  <p>Dompet Hartono — dibuat untuk keluarga Indonesia yang ingin uangnya jelas larinya. Data contoh dapat diubah; perubahan tersimpan otomatis di peramban ini.</p>
+  <p><button class="btn btn-kecil" id="reset-data" type="button">Kembalikan data contoh</button></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
