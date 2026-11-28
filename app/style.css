@@ -98,6 +98,7 @@ h2 { font-size: 1.35rem; margin: 4px 0 4px; }
   background: var(--merah-muda); color: var(--merah); border-radius: 6px; padding: 2px 8px;
 }
 .peringatan.amankah { background: var(--hijau-muda); color: var(--hijau-tua); }
+.peringatan.waspada { background: #fdf3d7; color: #8a6d00; }
 table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
 th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--garis); vertical-align: top; }
 th { color: var(--abu); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; }

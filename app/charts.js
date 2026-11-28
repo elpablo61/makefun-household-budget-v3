@@ -20,6 +20,13 @@ export function donatPengeluaran(data, ukuran = 220) {
     if (d.nilai <= 0) continue;
     const porsi = d.nilai / total;
     const sudutAkhir = sudut + porsi * Math.PI * 2;
+    // Satu kategori menelan 100%: busur awal==akhir (degenerate) tidak
+    // menggambar apa-apa di SVG, jadi gambar lingkaran penuh saja.
+    if (porsi >= 0.999) {
+      potongan += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + d.warna + '"/>';
+      sudut = sudutAkhir;
+      continue;
+    }
     const x1 = cx + r * Math.cos(sudut);
     const y1 = cy + r * Math.sin(sudut);
     const x2 = cx + r * Math.cos(sudutAkhir);
@@ -36,6 +43,15 @@ export function donatPengeluaran(data, ukuran = 220) {
   return '<svg width="' + ukuran + '" height="' + ukuran + '" viewBox="0 0 ' + ukuran + ' ' + ukuran + '" role="img" aria-label="Donat pengeluaran per kategori">' + potongan + tengah + '</svg>';
 }
 
+// Label nilai di ujung batang: di luar batang bila muat, di dalam ujung
+// batang (teks putih, rata kanan) bila batang hampir selebar grafik.
+function labelBatang(xLuar, xDalam, y, teks) {
+  if (xLuar > 488) {
+    return '<text x="' + (xDalam - 6) + '" y="' + y + '" font-size="11" fill="#fff" text-anchor="end">' + teks + '</text>';
+  }
+  return '<text x="' + xLuar + '" y="' + y + '" font-size="11" fill="#5f6f68">' + teks + '</text>';
+}
+
 // Batang perbandingan dua bulan: [{label, a, b}] dengan a = bulan lalu, b = bulan ini.
 export function batangBanding(baris, labelA, labelB) {
   const maks = Math.max(1, ...baris.flatMap((b) => [b.a, b.b]));
@@ -48,11 +64,15 @@ export function batangBanding(baris, labelA, labelB) {
     const y = 30 + i * jarak;
     const wA = Math.max(2, (b.a / maks) * (lebar - 170));
     const wB = Math.max(2, (b.b / maks) * (lebar - 170));
+    // Label nilai di ujung batang. Kalau batang hampir selebar grafik
+    // (mis. pemasukan Rp 8,5 jt = nilai maks), label di luar viewBox
+    // terpotong — pindahkan ke dalam ujung batang, teks putih rata kanan.
+    const teksA = labelBatang(154 + wA, 150 + wA, y + 13, rupiahSingkat(b.a));
+    const teksB = labelBatang(154 + wB, 150 + wB, y + 35, rupiahSingkat(b.b));
     isi += '<text x="0" y="' + (y + 12) + '" font-size="12" fill="#1d2b26">' + b.label + '</text>'
       + '<rect x="150" y="' + y + '" width="' + wA.toFixed(0) + '" height="' + tinggiBar + '" rx="4" fill="#b9c8c0"/>'
       + '<rect x="150" y="' + (y + 22) + '" width="' + wB.toFixed(0) + '" height="' + tinggiBar + '" rx="4" fill="#0e7a5f"/>'
-      + '<text x="' + (154 + wA) + '" y="' + (y + 13) + '" font-size="11" fill="#5f6f68">' + rupiahSingkat(b.a) + '</text>'
-      + '<text x="' + (154 + wB) + '" y="' + (y + 35) + '" font-size="11" fill="#5f6f68">' + rupiahSingkat(b.b) + '</text>';
+      + teksA + teksB;
   });
   return '<svg width="100%" viewBox="0 0 ' + lebar + ' ' + tinggi + '" role="img" aria-label="Perbandingan pengeluaran dua bulan">' + isi + '</svg>';
 }

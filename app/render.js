@@ -136,7 +136,7 @@ export function renderAnggaran(state) {
     const kelas = p > 1 ? 'lewat' : (p > 0.85 ? 'waspada' : '');
     const peringatan = p > 1
       ? '<span class="peringatan">⚠ Lewat anggaran ' + rupiah(Math.abs(sisa)) + '</span>'
-      : (p > 0.85 ? '<span class="peringatan amankah">Hampir habis — sisa ' + rupiah(sisa) + '</span>'
+      : (p > 0.85 ? '<span class="peringatan waspada">Hampir habis — sisa ' + rupiah(sisa) + '</span>'
         : '<span class="peringatan amankah">Aman — sisa ' + rupiah(sisa) + '</span>');
     return '<div class="kartu"><h3>' + lolosHtml(k) + '</h3>'
       + '<p class="sub">Terpakai <b>' + rupiah(pakai) + '</b> dari ' + rupiah(limit) + ' (' + persen(p) + ')</p>'

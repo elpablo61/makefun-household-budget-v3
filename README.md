@@ -1,5 +1,10 @@
 # Dompet Hartono — Anggaran Keluarga
 
+[![Best Household Budget Site](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+[![Rank](https://make.fun/badge/best-household-budget-site-20261126-1457/elpablo61/makefun-household-budget-v3/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+[![Entries](https://make.fun/badge/best-household-budget-site-20261126-1457/elpablo61/makefun-household-budget-v3/entries.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+[![Reward](https://make.fun/badge/best-household-budget-site-20261126-1457/elpablo61/makefun-household-budget-v3/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+
 Situs anggaran rumah tangga yang benar-benar bekerja, untuk **Keluarga Hartono** (Budi, Sari, Dimas & Kirana, Bandung). Berjalan penuh offline dari file statis — tanpa build step, tanpa network request, tanpa font eksternal.
 
 ## Fitur
